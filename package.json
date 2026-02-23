@@ -1,0 +1,30 @@
+{
+  "name": "notion-sync-web",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "keywords": [
+    "notion",
+    "markdown",
+    "sync",
+    "web"
+  ],
+  "author": "",
+  "license": "MIT",
+  "description": "A modern web application to sync Markdown content to Notion",
+  "type": "module",
+  "dependencies": {
+    "@notionhq/client": "^4.0.1",
+    "@tryfabric/martian": "^1.2.4",
+    "clipboardy": "^4.0.0",
+    "dotenv": "^17.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
