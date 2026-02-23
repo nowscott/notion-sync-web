@@ -17,12 +17,11 @@
 
 ### 1. 安装依赖
 
-请在项目根目录下运行以下命令，它会自动安装所有子项目的依赖：
+请在项目根目录下运行以下命令，它会自动安装所有依赖：
 
 ```bash
-npm install             # 安装根目录工具依赖
-cd server && npm install # 安装后端依赖
-cd ../client && npm install # 安装前端依赖
+npm install             # 安装根目录和后端依赖
+cd client && npm install # 安装前端依赖
 ```
 
 ### 2. 启动开发服务器
@@ -52,7 +51,12 @@ npm run dev
 
 ## 部署
 
-请参考 [deployment.md](./deployment.md) 获取详细的生产环境部署指南。
+本项目支持一键部署到 Vercel。
+
+1.  将代码推送到 GitHub。
+2.  在 Vercel 中导入项目。
+3.  Vercel 会自动检测配置并完成部署。
+4.  无需手动配置环境变量（Notion Token 和 Page ID 由前端动态输入）。
 
 ## 许可证
 
