@@ -24,18 +24,26 @@ app.get('/health', (req, res) => {
 });
 
 // Serve static files from React app in production
-const clientDistPath = path.join(__dirname, '../client/dist');
-app.use(express.static(clientDistPath));
+// Only serve static files if NOT running on Vercel (Vercel handles static files separately)
+if (!process.env.VERCEL) {
+    const clientDistPath = path.join(__dirname, '../client/dist');
+    app.use(express.static(clientDistPath));
 
-// Handle SPA routing - return index.html for any unknown route
-app.get('*', (req, res) => {
-  // Check if we are checking for API route first to avoid returning html for api 404
-  if (req.path.startsWith('/api')) {
-    return res.status(404).json({ error: 'API endpoint not found' });
-  }
-  res.sendFile(path.join(clientDistPath, 'index.html'));
-});
+    // Handle SPA routing - return index.html for any unknown route
+    app.get('*', (req, res) => {
+      // Check if we are checking for API route first to avoid returning html for api 404
+      if (req.path.startsWith('/api')) {
+        return res.status(404).json({ error: 'API endpoint not found' });
+      }
+      res.sendFile(path.join(clientDistPath, 'index.html'));
+    });
+}
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Only start the server if this file is run directly
+if (process.argv[1] === __filename) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+export default app;
